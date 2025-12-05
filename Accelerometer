@@ -1,0 +1,30 @@
+int xValue;  
+int yValue;  
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  xValue = analogRead(A0);
+  yValue = analogRead(A1);
+
+  if (yValue > 400) {
+    Serial.println("FORWARD");
+  }
+
+  else if (xValue > 400) {
+    Serial.println("RIGHT");
+  }
+
+  else if (xValue < 300) {
+    Serial.println("LEFT");
+  }
+
+  else {
+    Serial.println("STOP");
+  }
+
+  delay(200); 
+}
